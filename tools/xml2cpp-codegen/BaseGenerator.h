@@ -85,10 +85,12 @@ protected:
 
     /**
      * Transform arguments into source code
-     * @param args
-     * @return tuple: argument names, argument types and names, argument types
+     * @param args D-Bus arguments.
+     * @param async Pass parameters by value and move them when forwarding.
+     * @param maybeUnused If true, add [[maybe_unused]] to each generated parameter declaration.
+     * @return tuple: argument expressions, parameter declarations, argument types, quoted D-Bus names
      */
-    std::tuple<std::string, std::string, std::string, std::string> argsToNamesAndTypes(const sdbuscpp::xml::Nodes& args, bool async = false) const;
+    std::tuple<std::string, std::string, std::string, std::string> argsToNamesAndTypes(const sdbuscpp::xml::Nodes& args, bool async = false, bool maybeUnused = false) const;
 
     /**
      * Output arguments to return type

@@ -347,8 +347,9 @@ std::tuple<std::string, std::string> ProxyGenerator::processSignals(const Nodes&
         auto nameBigFirst = name;
         nameBigFirst[0] = islower(nameBigFirst[0]) ? nameBigFirst[0] + 'A' - 'a' : nameBigFirst[0];
 
-        std::string argStr, argTypeStr;
+        std::string argStr, argTypeStr, argTypeStrWithAttribute;
         std::tie(argStr, argTypeStr, std::ignore, std::ignore) = argsToNamesAndTypes(args);
+        std::tie(std::ignore, argTypeStrWithAttribute, std::ignore, std::ignore) = argsToNamesAndTypes(args, false, true);
 
         registrationSS << tab << tab << "m_proxy"
                 ".uponSignal(\"" << name << "\")"
@@ -356,7 +357,7 @@ std::tuple<std::string, std::string> ProxyGenerator::processSignals(const Nodes&
                 ".call([this](" << argTypeStr << ")"
                 "{ this->on" << nameBigFirst << "(" << argStr << "); });" << endl;
 
-        declarationSS << tab << "virtual void on" << nameBigFirst << "(" << argTypeStr << ") {}" << endl;
+        declarationSS << tab << "virtual void on" << nameBigFirst << "(" << argTypeStrWithAttribute << ") {}" << endl;
     }
 
     return std::make_tuple(registrationSS.str(), declarationSS.str());
