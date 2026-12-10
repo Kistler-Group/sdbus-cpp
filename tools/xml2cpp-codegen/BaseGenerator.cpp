@@ -106,9 +106,11 @@ std::tuple<unsigned, std::string> BaseGenerator::generateNamespaces(const std::s
 }
 
 
-std::tuple<std::string, std::string, std::string, std::string> BaseGenerator::argsToNamesAndTypes(const Nodes& args, bool async) const
+std::tuple<std::string, std::string, std::string, std::string> BaseGenerator::argsToNamesAndTypes(const Nodes& args, bool async, bool maybeUnused) const
 {
     std::ostringstream argSS, argTypeSS, typeSS, argStringsSS;
+
+    const auto attribute = maybeUnused ? "[[maybe_unused]] " : "";
 
     for (size_t i = 0; i < args.size(); ++i)
     {
@@ -132,12 +134,12 @@ std::tuple<std::string, std::string, std::string, std::string> BaseGenerator::ar
         if (!async)
         {
             argSS << argNameSafe;
-            argTypeSS << "const " << type << "& " << argNameSafe;
+            argTypeSS << attribute << "const " << type << "& " << argNameSafe;
         }
         else
         {
             argSS << "std::move(" << argNameSafe << ")";
-            argTypeSS << type << " " << argNameSafe;
+            argTypeSS << attribute << type << " " << argNameSafe;
         }
         typeSS << type;
     }
